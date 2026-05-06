@@ -1,0 +1,296 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Phone, MapPin, Mail, ShieldCheck, FlaskConical, Globe } from "lucide-react";
+import { motion } from "framer-motion";
+
+/* =========================
+   투자자급 바이오 브랜드 시스템 (최종 버전)
+========================= */
+const brand = {
+  name: "신생명 생물공학연구소 주식회사",
+  enName: "New Life Bioengineering Institute Co., Ltd.",
+  tagline: "정밀의학과 생명공학 혁신을 선도합니다"
+};
+
+/* =========================
+   프리미엄 DNA 로고
+========================= */
+function Logo() {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-700 to-blue-700 flex items-center justify-center text-white font-bold relative overflow-hidden">
+        <svg viewBox="0 0 100 100" className="absolute w-10 h-10 opacity-80">
+          <path d="M20,10 C40,30 60,70 80,90" stroke="white" strokeWidth="4" fill="none" />
+          <path d="M80,10 C60,30 40,70 20,90" stroke="white" strokeWidth="4" fill="none" />
+        </svg>
+        NL
+      </div>
+      <div>
+        <h1 className="text-lg font-semibold leading-tight">
+          {brand.name}
+        </h1>
+        <p className="text-xs text-gray-500">{brand.enName}</p>
+      </div>
+    </div>
+  );
+}
+
+/* =========================
+   네비게이션
+========================= */
+function Navbar() {
+  return (
+    <header className="flex items-center justify-between px-6 py-4 border-b bg-white sticky top-0 z-50">
+      <Logo />
+      <nav className="hidden md:flex gap-6 text-sm text-gray-600">
+        <a href="#about">회사소개</a>
+        <a href="#pipeline">연구개발</a>
+        <a href="#metrics">성과</a>
+        <a href="#ir">투자정보</a>
+        <a href="#contact">문의</a>
+      </nav>
+      <Button>협력 문의</Button>
+    </header>
+  );
+}
+
+/* =========================
+   HERO (투자자 중심)
+========================= */
+function Hero() {
+  return (
+    <section className="text-center py-28 bg-gradient-to-b from-teal-50 to-white">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
+      >
+        <h2 className="text-5xl font-bold mb-6">
+          정밀의학과 생명공학의 미래
+        </h2>
+        <p className="text-gray-600 max-w-3xl mx-auto text-lg">
+          유전자 치료, 분자 진단, 재생의학 및 AI 기반 바이오 연구를 통합하여
+          차세대 의료 혁신을 실현합니다.
+        </p>
+        <div className="mt-8 flex justify-center gap-4">
+          <Button>연구 파이프라인</Button>
+          <Button variant="outline">기업소개서 다운로드</Button>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+/* =========================
+   핵심 지표 (KPI)
+========================= */
+function Metrics() {
+  const items = [
+    { label: "연구 프로젝트", value: "12+" },
+    { label: "임상 파트너십", value: "8" },
+    { label: "논문 발표", value: "40+" },
+    { label: "글로벌 협력", value: "15" }
+  ];
+
+  return (
+    <section id="metrics" className="max-w-5xl mx-auto grid md:grid-cols-4 gap-4 p-6">
+      {items.map((item, i) => (
+        <Card key={i}>
+          <CardContent className="p-6 text-center">
+            <div className="text-3xl font-bold text-teal-700">
+              {item.value}
+            </div>
+            <div className="text-gray-500 text-sm mt-1">{item.label}</div>
+          </CardContent>
+        </Card>
+      ))}
+    </section>
+  );
+}
+
+/* =========================
+   회사 소개
+========================= */
+function About() {
+  return (
+    <section id="about" className="max-w-5xl mx-auto p-6 grid md:grid-cols-2 gap-6">
+      <Card>
+        <CardContent className="p-6">
+          <h3 className="text-xl font-semibold mb-3">회사 개요</h3>
+          <p className="text-gray-600">
+            본 연구소는 정밀의학, 분자진단, 재생의학 및 AI 바이오 연구를 수행하는
+            생명공학 전문 연구기관입니다.
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="p-6">
+          <h3 className="text-xl font-semibold mb-3">핵심 역량</h3>
+          <ul className="text-gray-600 space-y-2">
+            <li>• 유전자 편집 및 분자공학</li>
+            <li>• 암 진단 바이오마커 개발</li>
+            <li>• 재생의학 및 줄기세포 연구</li>
+            <li>• AI 바이오 데이터 분석</li>
+          </ul>
+        </CardContent>
+      </Card>
+    </section>
+  );
+}
+
+/* =========================
+   연구개발 파이프라인
+========================= */
+function Pipeline() {
+  const items = [
+    "유전자 치료 개발",
+    "암 바이오마커 연구",
+    "줄기세포 공학",
+    "약물 전달 시스템",
+    "AI 바이오 분석 모델",
+    "임상 전환 연구"
+  ];
+
+  return (
+    <section id="pipeline" className="bg-gray-50 py-14">
+      <div className="max-w-5xl mx-auto px-6">
+        <h3 className="text-2xl font-semibold mb-6">연구개발 파이프라인</h3>
+
+        <div className="grid md:grid-cols-3 gap-4">
+          {items.map((item, i) => (
+            <Card key={i}>
+              <CardContent className="p-4 flex items-start gap-3">
+                <FlaskConical className="text-teal-600" />
+                <span className="text-gray-700">{item}</span>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* =========================
+   신뢰 및 인증
+========================= */
+function Trust() {
+  return (
+    <section className="max-w-5xl mx-auto p-6 grid md:grid-cols-3 gap-4">
+      <Card>
+        <CardContent className="p-6 flex items-center gap-3">
+          <ShieldCheck className="text-teal-700" />
+          <div>
+            <div className="font-semibold">규제 준수</div>
+            <div className="text-sm text-gray-500">바이오 연구 표준 준수</div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="p-6 flex items-center gap-3">
+          <Globe className="text-blue-700" />
+          <div>
+            <div className="font-semibold">글로벌 협력</div>
+            <div className="text-sm text-gray-500">국제 연구 네트워크</div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="p-6 flex items-center gap-3">
+          <FlaskConical className="text-green-600" />
+          <div>
+            <div className="font-semibold">연구 검증</div>
+            <div className="text-sm text-gray-500">임상 기반 데이터 검증</div>
+          </div>
+        </CardContent>
+      </Card>
+    </section>
+  );
+}
+
+/* =========================
+   투자 정보 (IR)
+========================= */
+function IR() {
+  return (
+    <section id="ir" className="bg-white py-14 border-t">
+      <div className="max-w-5xl mx-auto px-6">
+        <h3 className="text-2xl font-semibold mb-6">투자 정보 (IR)</h3>
+        <p className="text-gray-600 mb-6">
+          본 연구소는 정밀의학 및 바이오 기술 상용화를 위한 단계적 연구개발 전략을 기반으로
+          글로벌 시장 확장을 준비하고 있습니다.
+        </p>
+
+        <Card>
+          <CardContent className="p-6 text-gray-700">
+            • R&D 중심 성장 모델
+            • 임상 단계별 기술 상용화
+            • 글로벌 제약사 협력
+            • AI 기반 신약 개발 플랫폼
+          </CardContent>
+        </Card>
+      </div>
+    </section>
+  );
+}
+
+/* =========================
+   연락처
+========================= */
+function Contact() {
+  return (
+    <section id="contact" className="bg-white py-14 border-t">
+      <div className="max-w-3xl mx-auto px-6">
+        <h3 className="text-2xl font-semibold mb-6">문의</h3>
+
+        <div className="space-y-4 text-gray-700">
+          <div className="flex items-center gap-3">
+            <MapPin />
+            경기도 성남시 분당구 매화로 51, 302-2호
+          </div>
+          <div className="flex items-center gap-3">
+            <Phone />
+            031-712-4587
+          </div>
+          <div className="flex items-center gap-3">
+            <Mail />
+            contact@newlife-bio.co.kr
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* =========================
+   FOOTER
+========================= */
+function Footer() {
+  return (
+    <footer className="text-center py-6 text-sm text-gray-500 border-t">
+      © {new Date().getFullYear()} {brand.name}. All rights reserved.
+    </footer>
+  );
+}
+
+/* =========================
+   MAIN APP
+========================= */
+export default function CompanyWebsite() {
+  return (
+    <div className="min-h-screen bg-white">
+      <Navbar />
+      <Hero />
+      <Metrics />
+      <About />
+      <Pipeline />
+      <Trust />
+      <IR />
+      <Contact />
+      <Footer />
+    </div>
+  );
+}
